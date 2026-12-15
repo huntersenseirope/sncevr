@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Monthly update of requirements-lock.txt (pip-compile, with hashes), one grouped PR.
+  # lockfile-only keeps the version ranges in requirements.txt untouched.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: monthly
+    versioning-strategy: lockfile-only
+    groups:
+      python:
+        patterns: ["*"]

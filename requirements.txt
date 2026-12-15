@@ -1,0 +1,25 @@
+# =============================================================
+# QuantTradingSystem - runtime dependencies
+# Python >= 3.10
+# =============================================================
+
+# --- Web server / API ----------------------------------------
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+
+# --- Numerical computing and data ----------------------------
+# numpy<2.5 while pandas<3 remains: with numpy 2.5 and pandas 2.x every pd.Timedelta(...) gives
+# the "generic unit" warning (DeprecationWarning). Remove it when moving to pandas 3
+# (the static site already uses pandas 3 in Pyodide and does not read this file).
+numpy>=1.26,<2.5
+pandas>=2.1,<3.0
+
+# --- Market data (Yahoo Finance, no API key) -----------------
+yfinance>=0.2.54
+
+# --- Configuration (.env locally) ----------------------------
+python-dotenv>=1.0
+
+# --- Real brokers (optional: uncomment when needed) ----------
+# alpaca-py>=0.30
+# ccxt>=4.3

@@ -1,0 +1,83 @@
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------------------------------------------------------------
+# Secrets and local configuration (NEVER on GitHub!)
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ---------------------------------------------------------------
+# Test, coverage, linting
+# ---------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------
+# Data, logs and backtest output
+# ---------------------------------------------------------------
+data/
+logs/
+*.log
+*.csv
+*.parquet
+*.sqlite
+*.db
+# Bot archive (STATE_DB_PATH): WAL journal and temporary SQLite files
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.lock
+*.sqlite.lock
+
+# ---------------------------------------------------------------
+# Notebooks and IDEs
+# ---------------------------------------------------------------
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Claude Code: personal settings and hook state (not versioned)
+.claude/settings.local.json
+.claude/hooks/.state/
+
+# Third-party APKs and full REA results (integration 7): they stay out of the repo
+*.apk
+*.apks
+*.xapk
+qts-apk/
+
+# commit of the deploy package, written by GateVM at deploy time (never versioned)
+/REVISION

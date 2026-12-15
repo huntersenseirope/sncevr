@@ -1,0 +1,938 @@
+[
+ {
+  "name": "base",
+  "rows": [
+   {
+    "timestamp": "2026-01-15T10:00:00+00:00",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T23:00:00+00:00",
+    "equity": 10100.0,
+    "price": 101.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-10T10:00:00Z",
+    "equity": 10201.0,
+    "price": 99.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-28T10:00:00+00:00",
+    "equity": 10302.01,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-02T10:00:00+00:00",
+    "equity": 10200.0,
+    "price": 98.0,
+    "data_source": "mock"
+   },
+   {
+    "timestamp": "2026-04-30T10:00:00+00:00",
+    "equity": 10404.0,
+    "price": 102.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-15T10:00:00+00:00",
+   "last": "2026-04-30T10:00:00+00:00",
+   "cycles": 6,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 1.0000000000000009,
+     "buy_hold_pct": 1.0000000000000009,
+     "start": "2026-01-15T10:00:00+00:00",
+     "end": "2026-01-31T23:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 2.0000990099009908,
+     "buy_hold_pct": -0.990099009900991,
+     "start": "2026-02-10T10:00:00Z",
+     "end": "2026-02-28T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-04",
+     "return_pct": 0.9900009803911924,
+     "buy_hold_pct": 2.0000000000000018,
+     "start": "2026-04-02T10:00:00+00:00",
+     "end": "2026-04-30T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 1,
+     "partial": true,
+     "gap_before": true,
+     "simulated": true
+    }
+   ],
+   "summary": {
+    "months": 3,
+    "full_months": 1,
+    "simulated_months": 1,
+    "mean_full_pct": 2.0000990099009908,
+    "buy_hold_mean_full_pct": -0.990099009900991,
+    "positive_full_months": 1,
+    "compounded_pct": 4.039999999999999,
+    "buy_hold_compounded_pct": 2.0000000000000018,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "gap",
+  "rows": [
+   {
+    "timestamp": "2026-01-10T09:00:00+00:00",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T09:00:00+00:00",
+    "equity": 10100.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-27T09:00:00+00:00",
+    "equity": 10200.0,
+    "price": 102.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-15T09:00:00+00:00",
+    "equity": 10000.0,
+    "price": 101.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-05-02T09:00:00+00:00",
+    "equity": 10050.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-05-29T09:00:00+00:00",
+    "equity": 10100.0,
+    "price": 103.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-06-10T09:00:00+00:00",
+    "equity": 10200.0,
+    "price": 104.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-10T09:00:00+00:00",
+   "last": "2026-06-10T09:00:00+00:00",
+   "cycles": 7,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 1.0000000000000009,
+     "buy_hold_pct": 0.0,
+     "start": "2026-01-10T09:00:00+00:00",
+     "end": "2026-01-31T09:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 0.990099009900991,
+     "buy_hold_pct": 2.0000000000000018,
+     "start": "2026-02-27T09:00:00+00:00",
+     "end": "2026-02-27T09:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-04",
+     "return_pct": -1.9607843137254943,
+     "buy_hold_pct": -0.9803921568627416,
+     "start": "2026-04-15T09:00:00+00:00",
+     "end": "2026-04-15T09:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": true,
+     "simulated": false
+    },
+    {
+     "month": "2026-05",
+     "return_pct": 1.0000000000000009,
+     "buy_hold_pct": 1.980198019801982,
+     "start": "2026-05-02T09:00:00+00:00",
+     "end": "2026-05-29T09:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-06",
+     "return_pct": 0.990099009900991,
+     "buy_hold_pct": 0.9708737864077666,
+     "start": "2026-06-10T09:00:00+00:00",
+     "end": "2026-06-10T09:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 5,
+    "full_months": 2,
+    "simulated_months": 0,
+    "mean_full_pct": 0.9950495049504959,
+    "buy_hold_mean_full_pct": 1.9900990099009919,
+    "positive_full_months": 2,
+    "compounded_pct": 2.0000000000000018,
+    "buy_hold_compounded_pct": 4.0000000000000036,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "mock",
+  "rows": [
+   {
+    "timestamp": "2026-01-05T15:00:00+00:00",
+    "equity": 10000.0,
+    "price": 50.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-30T15:00:00+00:00",
+    "equity": 9950.0,
+    "price": 49.5,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-27T15:00:00+00:00",
+    "equity": 10050.0,
+    "price": 51.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-10T15:00:00+00:00",
+    "equity": 10500.0,
+    "price": 55.0,
+    "data_source": "mock"
+   },
+   {
+    "timestamp": "2026-03-31T15:00:00+00:00",
+    "equity": 10150.0,
+    "price": 52.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-30T15:00:00+00:00",
+    "equity": 10100.0,
+    "price": 51.5,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-05-08T15:00:00+00:00",
+    "equity": 10120.0,
+    "price": 52.5,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-05T15:00:00+00:00",
+   "last": "2026-05-08T15:00:00+00:00",
+   "cycles": 7,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": -0.5000000000000004,
+     "buy_hold_pct": -1.0000000000000009,
+     "start": "2026-01-05T15:00:00+00:00",
+     "end": "2026-01-30T15:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 1.005025125628145,
+     "buy_hold_pct": 3.0303030303030276,
+     "start": "2026-02-27T15:00:00+00:00",
+     "end": "2026-02-27T15:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-03",
+     "return_pct": 0.995024875621886,
+     "buy_hold_pct": 1.9607843137254832,
+     "start": "2026-03-10T15:00:00+00:00",
+     "end": "2026-03-31T15:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 1,
+     "partial": false,
+     "gap_before": false,
+     "simulated": true
+    },
+    {
+     "month": "2026-04",
+     "return_pct": -0.49261083743842304,
+     "buy_hold_pct": -0.9615384615384581,
+     "start": "2026-04-30T15:00:00+00:00",
+     "end": "2026-04-30T15:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-05",
+     "return_pct": 0.1980198019801982,
+     "buy_hold_pct": 1.9417475728155331,
+     "start": "2026-05-08T15:00:00+00:00",
+     "end": "2026-05-08T15:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 5,
+    "full_months": 2,
+    "simulated_months": 1,
+    "mean_full_pct": 0.256207144094861,
+    "buy_hold_mean_full_pct": 1.0343822843822847,
+    "positive_full_months": 1,
+    "compounded_pct": 1.200000000000001,
+    "buy_hold_compounded_pct": 5.000000000000004,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "invalid",
+  "rows": [
+   {
+    "timestamp": "2026-01-02T10:00:00+00:00",
+    "equity": null,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-03T10:00:00+00:00",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-04T10:00:00+00:00",
+    "equity": 10010.0,
+    "price": 0.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-20T10:00:00+00:00",
+    "equity": 10050.0,
+    "price": 100.5,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-21T10:00:00+00:00",
+    "equity": "abc",
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-22T10:00:00+01:00",
+    "equity": 10060.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-13-01T10:00:00+00:00",
+    "equity": 10070.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-10T10:00:00+00:00",
+    "equity": 10200.0,
+    "price": 101.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-03T10:00:00+00:00",
+   "last": "2026-02-10T10:00:00+00:00",
+   "cycles": 3,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 0.49999999999998934,
+     "buy_hold_pct": 0.49999999999998934,
+     "start": "2026-01-03T10:00:00+00:00",
+     "end": "2026-01-20T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 1.4925373134328401,
+     "buy_hold_pct": 0.4975124378109541,
+     "start": "2026-02-10T10:00:00+00:00",
+     "end": "2026-02-10T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 2,
+    "full_months": 0,
+    "simulated_months": 0,
+    "mean_full_pct": null,
+    "buy_hold_mean_full_pct": null,
+    "positive_full_months": 0,
+    "compounded_pct": 2.0000000000000018,
+    "buy_hold_compounded_pct": 1.0000000000000009,
+    "skipped_rows": 5
+   }
+  }
+ },
+ {
+  "name": "same_month",
+  "rows": [
+   {
+    "timestamp": "2026-03-02T08:00:00+00:00",
+    "equity": 10000.0,
+    "price": 20.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-09T08:00:00+00:00",
+    "equity": 9900.0,
+    "price": 19.8,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-16T08:00:00+00:00",
+    "equity": 10080.0,
+    "price": 20.4,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-03-02T08:00:00+00:00",
+   "last": "2026-03-16T08:00:00+00:00",
+   "cycles": 3,
+   "months": [
+    {
+     "month": "2026-03",
+     "return_pct": 0.8000000000000007,
+     "buy_hold_pct": 2.0000000000000018,
+     "start": "2026-03-02T08:00:00+00:00",
+     "end": "2026-03-16T08:00:00+00:00",
+     "cycles": 3,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 1,
+    "full_months": 0,
+    "simulated_months": 0,
+    "mean_full_pct": null,
+    "buy_hold_mean_full_pct": null,
+    "positive_full_months": 0,
+    "compounded_pct": 0.8000000000000007,
+    "buy_hold_compounded_pct": 2.0000000000000018,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "empty",
+  "rows": [],
+  "expected": {
+   "first": null,
+   "last": null,
+   "cycles": 0,
+   "months": [],
+   "summary": {
+    "months": 0,
+    "full_months": 0,
+    "simulated_months": 0,
+    "mean_full_pct": null,
+    "buy_hold_mean_full_pct": null,
+    "positive_full_months": 0,
+    "compounded_pct": null,
+    "buy_hold_compounded_pct": null,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "zero_equity",
+  "rows": [
+   {
+    "timestamp": "2026-01-10T10:00:00+00:00",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T10:00:00+00:00",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-27T10:00:00+00:00",
+    "equity": 0.0,
+    "price": 90.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-31T10:00:00+00:00",
+    "equity": 500.0,
+    "price": 95.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-15T10:00:00+00:00",
+    "equity": 600.0,
+    "price": 97.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-10T10:00:00+00:00",
+   "last": "2026-04-15T10:00:00+00:00",
+   "cycles": 5,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 0.0,
+     "buy_hold_pct": 0.0,
+     "start": "2026-01-10T10:00:00+00:00",
+     "end": "2026-01-31T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": -100.0,
+     "buy_hold_pct": -9.999999999999998,
+     "start": "2026-02-27T10:00:00+00:00",
+     "end": "2026-02-27T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-03",
+     "return_pct": null,
+     "buy_hold_pct": 5.555555555555558,
+     "start": "2026-03-31T10:00:00+00:00",
+     "end": "2026-03-31T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-04",
+     "return_pct": 19.999999999999996,
+     "buy_hold_pct": 2.1052631578947434,
+     "start": "2026-04-15T10:00:00+00:00",
+     "end": "2026-04-15T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 4,
+    "full_months": 2,
+    "simulated_months": 0,
+    "mean_full_pct": -100.0,
+    "buy_hold_mean_full_pct": -2.22222222222222,
+    "positive_full_months": 0,
+    "compounded_pct": null,
+    "buy_hold_compounded_pct": -3.0000000000000027,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "formats",
+  "rows": [
+   {
+    "timestamp": "2026-01-31T23:59:59Z",
+    "equity": 10000.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T23:59:59+00:00",
+    "equity": 10010.0,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T23:59:59",
+    "equity": 10020.0,
+    "price": 101.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-31T23:59:59.250+00:00",
+    "equity": 10030.0,
+    "price": 101.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-01T00:00:00.5Z",
+    "equity": 10040.0,
+    "price": 102.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-02T00:00:00.123456789",
+    "equity": 10050.0,
+    "price": 102.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-31T23:59:59Z",
+   "last": "2026-02-02T00:00:00.123456789",
+   "cycles": 6,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 0.29999999999998916,
+     "buy_hold_pct": 1.0000000000000009,
+     "start": "2026-01-31T23:59:59Z",
+     "end": "2026-01-31T23:59:59.250+00:00",
+     "cycles": 4,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 0.1994017946161497,
+     "buy_hold_pct": 0.990099009900991,
+     "start": "2026-02-01T00:00:00.5Z",
+     "end": "2026-02-02T00:00:00.123456789",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 2,
+    "full_months": 0,
+    "simulated_months": 0,
+    "mean_full_pct": null,
+    "buy_hold_mean_full_pct": null,
+    "positive_full_months": 0,
+    "compounded_pct": 0.49999999999998934,
+    "buy_hold_compounded_pct": 2.0000000000000018,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "extreme",
+  "rows": [
+   {
+    "timestamp": "2026-01-05T10:00:00+00:00",
+    "equity": 1e-320,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-30T10:00:00+00:00",
+    "equity": 1e-320,
+    "price": 100.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-27T10:00:00+00:00",
+    "equity": 10000.0,
+    "price": 1e-308,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-31T10:00:00+00:00",
+    "equity": 1e+308,
+    "price": 1e-308,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-30T10:00:00+00:00",
+    "equity": 1e+308,
+    "price": 1e+308,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-05-29T10:00:00+00:00",
+    "equity": 1.0,
+    "price": 1.0,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-05T10:00:00+00:00",
+   "last": "2026-05-29T10:00:00+00:00",
+   "cycles": 6,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 0.0,
+     "buy_hold_pct": 0.0,
+     "start": "2026-01-05T10:00:00+00:00",
+     "end": "2026-01-30T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": null,
+     "buy_hold_pct": -100.0,
+     "start": "2026-02-27T10:00:00+00:00",
+     "end": "2026-02-27T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-03",
+     "return_pct": 1e+306,
+     "buy_hold_pct": 0.0,
+     "start": "2026-03-31T10:00:00+00:00",
+     "end": "2026-03-31T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-04",
+     "return_pct": 0.0,
+     "buy_hold_pct": null,
+     "start": "2026-04-30T10:00:00+00:00",
+     "end": "2026-04-30T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-05",
+     "return_pct": -100.0,
+     "buy_hold_pct": -100.0,
+     "start": "2026-05-29T10:00:00+00:00",
+     "end": "2026-05-29T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 5,
+    "full_months": 3,
+    "simulated_months": 0,
+    "mean_full_pct": 5e+305,
+    "buy_hold_mean_full_pct": -50.0,
+    "positive_full_months": 1,
+    "compounded_pct": null,
+    "buy_hold_compounded_pct": null,
+    "skipped_rows": 0
+   }
+  }
+ },
+ {
+  "name": "extreme_sums",
+  "rows": [
+   {
+    "timestamp": "2026-01-05T10:00:00+00:00",
+    "equity": 1e-300,
+    "price": 1.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-01-30T10:00:00+00:00",
+    "equity": 1e-300,
+    "price": 1.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-02-27T10:00:00+00:00",
+    "equity": 100000.0,
+    "price": 1e+306,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-03-31T10:00:00+00:00",
+    "equity": 1e-300,
+    "price": 1.0,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-04-30T10:00:00+00:00",
+    "equity": 100000.0,
+    "price": 1e+306,
+    "data_source": "yahoo"
+   },
+   {
+    "timestamp": "2026-05-29T10:00:00+00:00",
+    "equity": 10000000000.0,
+    "price": 1e+306,
+    "data_source": "yahoo"
+   }
+  ],
+  "expected": {
+   "first": "2026-01-05T10:00:00+00:00",
+   "last": "2026-05-29T10:00:00+00:00",
+   "cycles": 6,
+   "months": [
+    {
+     "month": "2026-01",
+     "return_pct": 0.0,
+     "buy_hold_pct": 0.0,
+     "start": "2026-01-05T10:00:00+00:00",
+     "end": "2026-01-30T10:00:00+00:00",
+     "cycles": 2,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-02",
+     "return_pct": 1e+307,
+     "buy_hold_pct": 1e+308,
+     "start": "2026-02-27T10:00:00+00:00",
+     "end": "2026-02-27T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-03",
+     "return_pct": -100.0,
+     "buy_hold_pct": -100.0,
+     "start": "2026-03-31T10:00:00+00:00",
+     "end": "2026-03-31T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-04",
+     "return_pct": 1e+307,
+     "buy_hold_pct": 1e+308,
+     "start": "2026-04-30T10:00:00+00:00",
+     "end": "2026-04-30T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": false,
+     "gap_before": false,
+     "simulated": false
+    },
+    {
+     "month": "2026-05",
+     "return_pct": 9999900.0,
+     "buy_hold_pct": 0.0,
+     "start": "2026-05-29T10:00:00+00:00",
+     "end": "2026-05-29T10:00:00+00:00",
+     "cycles": 1,
+     "mock_cycles": 0,
+     "partial": true,
+     "gap_before": false,
+     "simulated": false
+    }
+   ],
+   "summary": {
+    "months": 5,
+    "full_months": 3,
+    "simulated_months": 0,
+    "mean_full_pct": 6.666666666666666e+306,
+    "buy_hold_mean_full_pct": null,
+    "positive_full_months": 2,
+    "compounded_pct": null,
+    "buy_hold_compounded_pct": 1e+308,
+    "skipped_rows": 0
+   }
+  }
+ }
+]

@@ -1,0 +1,19 @@
+# Constraints for requirements-compare.txt (pip install -r requirements-compare.txt applies them with -c):
+# the external engines' dependencies at the versions with which the comparison was verified
+# (Python 3.13.18, December 2026). Only for the separate comparison environment: it is not an
+# app file and does not go in requirements.txt nor in the image.
+# The comparison was also tried with pandas 2.3.3: to go back to it change the pandas line here
+# and also the numpy one (numpy<2.5, with which pandas 2.3.3 is compatible).
+bokeh==3.10.2
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+narwhals==2.29.0
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.1
+pillow==13.0.0
+python-dateutil==4.0.0
+PyYAML==6.0.4
+tornado==6.6.1
+tzdata==2026.6
+xyzservices==2026.9.1

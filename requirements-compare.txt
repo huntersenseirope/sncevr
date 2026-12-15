@@ -1,0 +1,22 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# External engines for backtest comparison (tools/compare_external.py).
+#
+# TEST TOOLS ONLY, to be installed in a separate environment:
+#
+#     python3 -m venv ~/.venvs/qts-compare
+#     ~/.venvs/qts-compare/bin/pip install -r requirements-compare.txt
+#     QTS_COMPARE_PYTHON=~/.venvs/qts-compare/bin/python python -m pytest -q -m external
+#
+# Licenses: Backtesting.py is AGPL-3.0, Backtrader is GPLv3+. That is why they are not in
+# requirements.txt or requirements-dev.txt and QTS does not copy their code: the runners in
+# tools/external_runners/ only import them, in a subprocess. This file and the runners end up
+# in the Docker image because the Dockerfile copies the whole repo (COPY . .), but nobody
+# installs or runs them there: the libraries are in neither the image nor the static site.
+# Do not distribute them together with the app.
+#
+# Pinned versions, the ones the comparison was verified with (Python 3.13). The dependencies
+# (pandas, numpy, bokeh and theirs) are pinned in constraints-compare.txt: tried with
+# pandas 2.3.3 and pandas 3.1.1, the file pins 3.1.1.
+-c constraints-compare.txt
+backtesting==0.6.6
+backtrader==1.9.78.123
